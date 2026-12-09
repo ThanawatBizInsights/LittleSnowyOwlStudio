@@ -42,7 +42,7 @@ export function GameOverviewPage({ slug }: { slug: string }) {
             </h1>
             <p className="mt-5 text-2xl text-ink-soft">{game.tagline}</p>
             <p className="mt-2 text-lg">For {game.details.supportedDevices}.</p>
-            <div className="mt-7 flex flex-wrap items-center gap-4">
+            <div className="mt-7 flex flex-col items-start gap-3">
               <StoreCta game={game} />
               <TextLink href={paths.support}>Help &amp; support</TextLink>
             </div>

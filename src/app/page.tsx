@@ -123,11 +123,9 @@ export default function Home() {
               <h3 id="featured-title" className="text-[clamp(2.4rem,5vw,3.5rem)]">{featured.title}</h3>
               <p className="text-xl text-ink-soft">{featured.summary}</p>
               {featured.premium ? <p className="font-semibold">{featured.premium.offer}</p> : null}
-              <div className="mt-2 flex flex-wrap items-center gap-4">
-                <Button href={gamePaths(featured.slug).overview} arrow>
-                  Meet the game
-                </Button>
+              <div className="mt-2 flex flex-col items-start gap-3">
                 <StoreCta game={featured} />
+                <TextLink href={gamePaths(featured.slug).overview}>Meet the game</TextLink>
               </div>
             </div>
           </article>

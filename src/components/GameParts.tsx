@@ -45,26 +45,10 @@ export function GameKeyArt({ game, className = "relative" }: { game: Game; class
   );
 }
 
-const pill = "inline-flex min-h-9 items-center gap-2 rounded-full bg-paper px-4 text-sm font-extrabold uppercase tracking-wide text-ink ring-2 ring-ink/15";
-
-/** Release status. Once the game is on the App Store, the pill shows the App Store icon and links to the listing. */
+/** Pre-release status pill (shown only while a game has no App Store URL). */
 export function StatusPill({ game, className = "" }: { game: Game; className?: string }) {
-  if (game.status === "available" && game.appStoreUrl) {
-    return (
-      <a
-        href={game.appStoreUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`${game.title} is now on the App Store`}
-        className={`${pill} min-h-11 pl-2 transition-transform hover:-translate-y-0.5 hover:ring-ink/40 ${className}`}
-      >
-        <img src="/brand/app-store-icon.webp" alt="" width={128} height={128} className="h-7 w-7 shrink-0" />
-        {statusLabel[game.status]}
-      </a>
-    );
-  }
   return (
-    <span className={`${pill} ${className}`}>
+    <span className={`inline-flex min-h-9 items-center gap-2 rounded-full bg-paper px-4 text-sm font-extrabold uppercase tracking-wide text-ink ring-2 ring-ink/15 ${className}`}>
       <span className="h-2.5 w-2.5 rounded-full bg-coral" aria-hidden="true" />
       {statusLabel[game.status]}
     </span>
@@ -99,15 +83,16 @@ export function GameCard({ game }: { game: Game }) {
 }
 
 /**
- * Release message plus, once the game has a live App Store URL, Apple's official
- * "Download on the App Store" badge (unmodified artwork from Apple's marketing
- * guidelines, served locally because the site's CSP allows only its own images).
+ * Once the game has a live App Store URL: a small plain "Now on the App Store!"
+ * line directly above Apple's official "Download on the App Store" badge, the
+ * only download link (unmodified artwork from Apple's marketing guidelines,
+ * served locally because the site's CSP allows only its own images).
  */
 export function StoreCta({ game }: { game: Game }) {
   if (!game.appStoreUrl) return <StatusPill game={game} />;
   return (
-    <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-      <StatusPill game={game} />
+    <div className="flex flex-col items-start gap-2">
+      <p className="text-sm font-semibold text-ink-soft">{statusLabel[game.status]}</p>
       <a
         href={game.appStoreUrl}
         target="_blank"
