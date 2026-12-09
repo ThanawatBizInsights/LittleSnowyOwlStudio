@@ -190,9 +190,9 @@ export const games: Game[] = [
     ],
     icon: `${ap}/app-icon.webp`,
     wordmark: `${ap}/wordmark.webp`,
-    status: "in-development",
-    /** Leave "" until the app has a live App Store product URL; the App Store button stays hidden until then. */
-    appStoreUrl: "",
+    status: "available",
+    /** Live App Store listing (app ID 6838152398, released 8 Dec 2026). Used by every "Download on the App Store" badge. */
+    appStoreUrl: "https://apps.apple.com/us/app/animal-pairs-match-play/id6838152398",
     screenshots: [
       {
         src: `${ap}/screenshots/home.webp`,
@@ -328,7 +328,7 @@ export const TO_BE_CONFIRMED = "To be confirmed";
 export const statusLabel: Record<GameStatus, string> = {
   "in-development": "Coming to the App Store",
   "coming-soon": "Coming soon",
-  available: "Available now",
+  available: "Now on the App Store!",
 };
 
 export function getGame(slug: string): Game | undefined {

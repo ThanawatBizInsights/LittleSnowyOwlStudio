@@ -8,7 +8,7 @@ import {
   type Game,
 } from "@/content/site";
 import { Sparkle, Star } from "./illustrations/Decor";
-import { Arrow, Button } from "./Button";
+import { Arrow } from "./Button";
 import { accentBg } from "./accent";
 
 export { accentBg };
@@ -81,13 +81,27 @@ export function GameCard({ game }: { game: Game }) {
   );
 }
 
-/** Shows the App Store link only when a real URL is configured. */
+/**
+ * Release message plus, once the game has a live App Store URL, Apple's official
+ * "Download on the App Store" badge (unmodified artwork from Apple's marketing
+ * guidelines, served locally because the site's CSP allows only its own images).
+ */
 export function StoreCta({ game }: { game: Game }) {
   if (!game.appStoreUrl) return <StatusPill game={game} />;
   return (
-    <Button href={game.appStoreUrl} variant="cobalt" external arrow>
-      Get {game.title} on the App Store
-    </Button>
+    <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+      <StatusPill game={game} />
+      <a
+        href={game.appStoreUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Download ${game.title} on the App Store`}
+        className="inline-block shrink-0 rounded-[0.6rem] transition-transform hover:-translate-y-0.5"
+      >
+        {/* Apple: keep the badge at least 40px tall and never alter it. */}
+        <img src="/brand/app-store-badge-us-black.svg" alt="" width={120} height={40} className="block h-12 w-auto sm:h-[3.25rem]" />
+      </a>
+    </div>
   );
 }
 
