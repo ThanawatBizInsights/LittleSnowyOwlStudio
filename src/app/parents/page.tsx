@@ -4,7 +4,7 @@ import { gamePaths, games, studio } from "@/content/site";
 import { PageIntro, Panel } from "@/components/Content";
 import { Container } from "@/components/Curve";
 import { Button, TextLink } from "@/components/Button";
-import { AppInfoTable } from "@/components/GameParts";
+import { AppInfoTable, StoreCta } from "@/components/GameParts";
 import { Snowy } from "@/components/Brand";
 import { Heart, Shield, SpeechBubble, Star } from "@/components/illustrations/Decor";
 import { canonical } from "@/content/env";
@@ -38,10 +38,11 @@ export default function ParentsPage() {
 
       <Container>
         <Panel tone="butter" className="mb-10">
-          <h2 className="text-2xl">A note on these details</h2>
-          <p className="mt-2">
-            We only list facts we’ve confirmed for the released app. Anything marked “Details to be confirmed” will be updated before launch.
-          </p>
+          <h2 className="text-2xl">Now on the App Store</h2>
+          <p className="mt-2">Animal Pairs: Match &amp; Play is now on the App Store!</p>
+          <div className="mt-4">
+            <StoreCta game={games[0]} />
+          </div>
         </Panel>
       </Container>
 
